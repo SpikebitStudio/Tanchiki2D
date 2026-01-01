@@ -1,0 +1,77 @@
+[gd_scene load_steps=10 format=3 uid="uid://o85c10re8cxt"]
+
+[ext_resource type="Texture2D" uid="uid://ciyrqj0555ra2" path="res://Assets Tanchiki 2D/PlayerTank/PlayerTanksIdle.png" id="1_0o71w"]
+[ext_resource type="Script" uid="uid://dkmbef80j0dtx" path="res://player_tank.gd" id="1_1jnsx"]
+[ext_resource type="PackedScene" uid="uid://ns4whnerxrs4" path="res://tank_shell.tscn" id="2_4ab8g"]
+[ext_resource type="Texture2D" uid="uid://02q12ubkqrqr" path="res://Assets Tanchiki 2D/PlayerTank/PlayerTanksRun-1.png" id="2_we67r"]
+[ext_resource type="Texture2D" uid="uid://dcy6nx8b0obvr" path="res://Assets Tanchiki 2D/PlayerTank/PlayerTanksRun-2.png" id="3_juemx"]
+[ext_resource type="Texture2D" uid="uid://dx5ncjvmj3knn" path="res://Assets Tanchiki 2D/PlayerTank/Barrel.png" id="5_4sbgd"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n5f8l"]
+radius = 4.5
+height = 12.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gaqw7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0o71w")
+}],
+"loop": false,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_we67r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_juemx")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1jnsx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_4sbgd")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"Shoot",
+"speed": 5.0
+}]
+
+[node name="PlayerTank" type="CharacterBody2D" groups=["Player"]]
+scale = Vector2(2.6800008, 2.6800008)
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_1jnsx")
+shell_scene = ExtResource("2_4ab8g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.5, 0)
+shape = SubResource("CapsuleShape2D_n5f8l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_gaqw7")
+animation = &"Run"
+frame = 1
+frame_progress = 0.25378758
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Barrel" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, 0)
+sprite_frames = SubResource("SpriteFrames_1jnsx")
+animation = &"Idle"
+
+[node name="Muzzle" type="Marker2D" parent="Barrel"]
+position = Vector2(7, 0)

@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+
+# Export presets (если не хочешь палить настройки экспорта)
+export_presets.cfg
+
+# Mono/C# builds (если вдруг будешь использовать C#)
+.mono/
+*.a
+*.lib
+*.dll
+*.so
+*.dylib

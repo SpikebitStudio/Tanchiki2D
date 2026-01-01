@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://csieuacimpolj"]
+
+[ext_resource type="Script" uid="uid://dr0skr052228f" path="res://enemy_tank.gd" id="1_st20f"]
+[ext_resource type="Texture2D" uid="uid://myntdvrqhssq" path="res://Assets Tanchiki 2D/EnemyTank/EnemyTankRun-1.png" id="2_jmc75"]
+[ext_resource type="PackedScene" uid="uid://ns4whnerxrs4" path="res://tank_shell.tscn" id="2_l3lyg"]
+[ext_resource type="Texture2D" uid="uid://n4qo4urrg6t5" path="res://Assets Tanchiki 2D/EnemyTank/EnemyTankRun-2.png" id="3_l3lyg"]
+[ext_resource type="Texture2D" uid="uid://bcsw6ylfle5t" path="res://Assets Tanchiki 2D/EnemyTank/EnemyBarrel.png" id="4_jmc75"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_st20f"]
+radius = 4.5
+height = 12.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wertx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jmc75")
+}],
+"loop": false,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jmc75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_l3lyg")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l3lyg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jmc75")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"Shoot",
+"speed": 5.0
+}]
+
+[node name="EnemyTank" type="CharacterBody2D" groups=["Enemy"]]
+scale = Vector2(1.8399998, 1.8399998)
+collision_layer = 2
+script = ExtResource("1_st20f")
+shell_scene = ExtResource("2_l3lyg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.5, 0)
+shape = SubResource("CapsuleShape2D_st20f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_wertx")
+animation = &"Idle"
+
+[node name="Barrel" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, 0)
+sprite_frames = SubResource("SpriteFrames_l3lyg")
+animation = &"Idle"
+
+[node name="Muzzle" type="Marker2D" parent="Barrel"]
+position = Vector2(7, 0)
